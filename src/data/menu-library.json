@@ -1,9 +1,9 @@
 {
   "counts": {
-    "meat": 99,
-    "ready": 182,
-    "veg": 48,
-    "soup": 22,
+    "meat": 108,
+    "ready": 196,
+    "veg": 51,
+    "soup": 24,
     "other": 13
   },
   "dishes": [
@@ -619,6 +619,71 @@
       "isCustom": false
     },
     {
+      "id": "d183",
+      "name": "肉沫豌豆",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "肉沫豌豆",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d184",
+      "name": "蒜薹炒肉",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "蒜薹炒肉",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d191",
+      "name": "榨菜肉丝",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "榨菜肉丝",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d192",
+      "name": "木耳肉片",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "木耳肉片",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d193",
+      "name": "黄瓜肉片",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "黄瓜肉片",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
       "id": "d048",
       "name": "小炒黄牛肉",
       "role": "meat",
@@ -788,6 +853,19 @@
       "isCustom": false
     },
     {
+      "id": "d196",
+      "name": "干拌延边牛肉",
+      "role": "meat",
+      "protein": "beef",
+      "spiceLevel": 1,
+      "flavor": "rich",
+      "sourceGroup": "牛肉",
+      "normalizedName": "干拌延边牛肉",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
       "id": "d061",
       "name": "烧鸡公",
       "role": "meat",
@@ -913,6 +991,45 @@
       "flavor": "normal",
       "sourceGroup": "鸡肉",
       "normalizedName": "柠檬干煎鸡翅",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d185",
+      "name": "芋儿鸡",
+      "role": "meat",
+      "protein": "chicken",
+      "spiceLevel": 1,
+      "flavor": "rich",
+      "sourceGroup": "鸡肉",
+      "normalizedName": "芋儿鸡",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d186",
+      "name": "魔芋烧鸭",
+      "role": "meat",
+      "protein": "duck",
+      "spiceLevel": 1,
+      "flavor": "rich",
+      "sourceGroup": "鸭肉",
+      "normalizedName": "魔芋烧鸭",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d187",
+      "name": "仔姜鸭",
+      "role": "meat",
+      "protein": "duck",
+      "spiceLevel": 1,
+      "flavor": "rich",
+      "sourceGroup": "鸭肉",
+      "normalizedName": "仔姜鸭",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
@@ -1348,13 +1465,13 @@
     },
     {
       "id": "d103",
-      "name": "麻辣豆腐",
+      "name": "麻婆豆腐",
       "role": "veg",
       "protein": "none",
       "spiceLevel": 2,
       "flavor": "rich",
       "sourceGroup": "素菜",
-      "normalizedName": "麻辣豆腐",
+      "normalizedName": "麻婆豆腐",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
@@ -1919,6 +2036,45 @@
       "isCustom": false
     },
     {
+      "id": "d188",
+      "name": "熊掌豆腐",
+      "role": "veg",
+      "protein": "none",
+      "spiceLevel": 1,
+      "flavor": "rich",
+      "sourceGroup": "补充菜",
+      "normalizedName": "熊掌豆腐",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d194",
+      "name": "炒荷兰豆",
+      "role": "veg",
+      "protein": "none",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "补充菜",
+      "normalizedName": "炒荷兰豆",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d195",
+      "name": "炒豌豆",
+      "role": "veg",
+      "protein": "none",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "补充菜",
+      "normalizedName": "炒豌豆",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
       "id": "d146",
       "name": "豆腐菜汤（木耳菜）",
       "role": "soup",
@@ -2153,6 +2309,19 @@
       "isCustom": false
     },
     {
+      "id": "d189",
+      "name": "丸子汤",
+      "role": "soup",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "light",
+      "sourceGroup": "猪肉汤",
+      "normalizedName": "丸子汤",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
       "id": "d164",
       "name": "酸汤肥牛",
       "role": "soup",
@@ -2200,6 +2369,19 @@
       "flavor": "normal",
       "sourceGroup": "其他蛋白汤",
       "normalizedName": "羊肉汤",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d190",
+      "name": "酸萝卜老鸭汤",
+      "role": "soup",
+      "protein": "duck",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "其他蛋白汤",
+      "normalizedName": "酸萝卜老鸭汤",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false

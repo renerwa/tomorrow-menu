@@ -132,6 +132,7 @@ function avoidDishPayload(plans: PlanWithDishes[]): AvoidDish[] {
       dishes.set(dish.id, {
         id: dish.id,
         name: dish.name,
+        protein: dish.protein,
         date: plan.plan.targetDate,
         status: plan.plan.status
       });

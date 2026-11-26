@@ -11,6 +11,7 @@ const proteinByHeading = {
   猪肉: "pork",
   牛肉: "beef",
   鸡肉: "chicken",
+  鸭肉: "duck",
   蛋类: "egg",
   鱼类: "fish",
   虾类: "shrimp",
@@ -21,13 +22,27 @@ const proteinByHeading = {
 };
 
 const waterProtein = { 牛蛙: "frog", 鱿鱼: "squid", 蟹: "crab", 小龙虾: "crayfish", 花甲: "shellfish" };
-const soupProtein = { 牛肉: "beef", 鸡肉: "chicken", 鱼: "fish", 羊肉: "lamb" };
+const soupProtein = { 牛肉: "beef", 鸡肉: "chicken", 鸭肉: "duck", 鱼: "fish", 羊肉: "lamb" };
 
 function normalizeName(value) {
   return value.normalize("NFKC").toLowerCase().replace(/[\s()（）·、，,。.\-—_/]/g, "");
 }
 
 function classify(name) {
+  const classificationOverrides = {
+    麻婆豆腐: { spiceLevel: 2, flavor: "rich" },
+    魔芋烧鸭: { spiceLevel: 1, flavor: "rich" },
+    干拌延边牛肉: { spiceLevel: 1, flavor: "rich" },
+    酸萝卜老鸭汤: { spiceLevel: 0, flavor: "normal" },
+    仔姜鸭: { spiceLevel: 1, flavor: "rich" },
+    肉沫豌豆: { spiceLevel: 0, flavor: "normal" },
+    蒜薹炒肉: { spiceLevel: 0, flavor: "normal" },
+    芋儿鸡: { spiceLevel: 1, flavor: "rich" },
+    熊掌豆腐: { spiceLevel: 1, flavor: "rich" },
+    丸子汤: { spiceLevel: 0, flavor: "light" }
+  };
+  if (classificationOverrides[name]) return classificationOverrides[name];
+
   let spiceLevel = 0;
   if (/麻辣|水煮|香辣|辣子|泡椒|剁椒|鲜椒|辣炒|酸辣|干煸|干锅|鱼香|爆炒/.test(name)) spiceLevel = 2;
   else if (/辣|椒|姜|回锅|宫保|豆瓣|咖喱|孜然/.test(name)) spiceLevel = 1;
@@ -119,6 +134,7 @@ const existing = fs.existsSync(outputPath)
   ? JSON.parse(fs.readFileSync(outputPath, "utf8"))
   : { dishes: [] };
 const existingIdByName = new Map(existing.dishes.map((dish) => [dish.name, dish.id]));
+const renamedDishIds = new Map([["麻婆豆腐", "d103"]]);
 const maxExistingId = existing.dishes.reduce((max, dish) => {
   const match = String(dish.id).match(/^d(\d+)$/);
   return match ? Math.max(max, Number(match[1])) : max;
@@ -130,7 +146,10 @@ const dishes = parsed.map((dish, index) => {
   let normalizedName = normalizeName(dish.name);
   if (normalized.has(normalizedName)) normalizedName = `${normalizedName}-${index + 1}`;
   normalized.add(normalizedName);
-  const id = existingIdByName.get(dish.name) ?? `d${String(nextDishNumber++).padStart(3, "0")}`;
+  const id =
+    existingIdByName.get(dish.name) ??
+    renamedDishIds.get(dish.name) ??
+    `d${String(nextDishNumber++).padStart(3, "0")}`;
   return {
     id,
     ...dish,
@@ -147,11 +166,11 @@ const counts = dishes.reduce((acc, dish) => {
   return acc;
 }, {});
 
-if (dishes.length !== 182) throw new Error(`Expected 182 dishes, got ${dishes.length}`);
-if (counts.meat !== 99 || counts.veg !== 48 || counts.soup !== 22) {
+if (dishes.length !== 196) throw new Error(`Expected 196 dishes, got ${dishes.length}`);
+if (counts.meat !== 108 || counts.veg !== 51 || counts.soup !== 24) {
   throw new Error(`Unexpected role counts: ${JSON.stringify(counts)}`);
 }
-if (counts.ready !== 182) throw new Error(`Expected 182 ready dishes, got ${counts.ready}`);
+if (counts.ready !== 196) throw new Error(`Expected 196 ready dishes, got ${counts.ready}`);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify({ counts, dishes }, null, 2) + "\n", "utf8");

@@ -294,6 +294,13 @@ async function seed(db: Database): Promise<void> {
       `INSERT INTO dishes(id, family_id, name, normalized_name, role, protein, spice_level, flavor, source_group, data_status, auto_plannable, is_custom)
        VALUES ${placeholders.join(",")}
        ON CONFLICT (id) DO UPDATE SET
+         name = EXCLUDED.name,
+         normalized_name = EXCLUDED.normalized_name,
+         role = EXCLUDED.role,
+         protein = EXCLUDED.protein,
+         spice_level = EXCLUDED.spice_level,
+         flavor = EXCLUDED.flavor,
+         source_group = EXCLUDED.source_group,
          data_status = EXCLUDED.data_status,
          auto_plannable = EXCLUDED.auto_plannable,
          updated_at = NOW()

@@ -3,25 +3,25 @@ import { seedDishes, seedIngredients, seedRecipes } from "@/data/seed";
 import { readyRecipeNames } from "@/data/recipes";
 
 describe("seed menu library", () => {
-  it("contains 182 unique dishes with the agreed role split", () => {
-    expect(seedDishes).toHaveLength(182);
-    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(182);
-    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(182);
+  it("contains 196 unique dishes with the agreed role split", () => {
+    expect(seedDishes).toHaveLength(196);
+    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(196);
+    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(196);
 
     const counts = seedDishes.reduce<Record<string, number>>((result, dish) => {
       result[dish.role] = (result[dish.role] ?? 0) + 1;
       return result;
     }, {});
-    expect(counts).toMatchObject({ meat: 99, veg: 48, soup: 22, other: 13 });
+    expect(counts).toMatchObject({ meat: 108, veg: 51, soup: 24, other: 13 });
   });
 
-  it("has a complete ingredient list for all 182 dishes", () => {
+  it("has a complete ingredient list for all 196 dishes", () => {
     const ready = seedDishes.filter((dish) => dish.dataStatus === "ready");
-    expect(seedRecipes).toHaveLength(182);
-    expect(ready).toHaveLength(182);
-    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(99);
-    expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(48);
-    expect(ready.filter((dish) => dish.role === "soup")).toHaveLength(22);
+    expect(seedRecipes).toHaveLength(196);
+    expect(ready).toHaveLength(196);
+    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(108);
+    expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(51);
+    expect(ready.filter((dish) => dish.role === "soup")).toHaveLength(24);
     expect(ready.filter((dish) => dish.role === "other")).toHaveLength(13);
   });
 
