@@ -1,7 +1,7 @@
 {
   "counts": {
-    "meat": 110,
-    "ready": 200,
+    "meat": 112,
+    "ready": 202,
     "veg": 53,
     "soup": 24,
     "other": 13
@@ -892,6 +892,19 @@
       "isCustom": false
     },
     {
+      "id": "d201",
+      "name": "咖喱牛肉",
+      "role": "meat",
+      "protein": "beef",
+      "spiceLevel": 1,
+      "flavor": "normal",
+      "sourceGroup": "牛肉",
+      "normalizedName": "咖喱牛肉",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
       "id": "d061",
       "name": "烧鸡公",
       "role": "meat",
@@ -1030,6 +1043,19 @@
       "flavor": "rich",
       "sourceGroup": "鸡肉",
       "normalizedName": "芋儿鸡",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d202",
+      "name": "咖喱鸡",
+      "role": "meat",
+      "protein": "chicken",
+      "spiceLevel": 1,
+      "flavor": "normal",
+      "sourceGroup": "鸡肉",
+      "normalizedName": "咖喱鸡",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
