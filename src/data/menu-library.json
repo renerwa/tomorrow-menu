@@ -1,8 +1,8 @@
 {
   "counts": {
-    "meat": 108,
-    "ready": 196,
-    "veg": 51,
+    "meat": 109,
+    "ready": 198,
+    "veg": 52,
     "soup": 24,
     "other": 13
   },
@@ -679,6 +679,19 @@
       "flavor": "normal",
       "sourceGroup": "猪肉",
       "normalizedName": "黄瓜肉片",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d197",
+      "name": "土豆烧排骨",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "土豆烧排骨",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
@@ -2070,6 +2083,19 @@
       "flavor": "normal",
       "sourceGroup": "补充菜",
       "normalizedName": "炒豌豆",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d198",
+      "name": "清炒丝瓜",
+      "role": "veg",
+      "protein": "none",
+      "spiceLevel": 0,
+      "flavor": "light",
+      "sourceGroup": "补充菜",
+      "normalizedName": "清炒丝瓜",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
