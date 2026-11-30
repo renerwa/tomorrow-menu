@@ -1,8 +1,8 @@
 {
   "counts": {
     "meat": 109,
-    "ready": 198,
-    "veg": 52,
+    "ready": 199,
+    "veg": 53,
     "soup": 24,
     "other": 13
   },
@@ -2096,6 +2096,19 @@
       "flavor": "light",
       "sourceGroup": "补充菜",
       "normalizedName": "清炒丝瓜",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d199",
+      "name": "香煎芋头",
+      "role": "veg",
+      "protein": "none",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "补充菜",
+      "normalizedName": "香煎芋头",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false

@@ -166,11 +166,11 @@ const counts = dishes.reduce((acc, dish) => {
   return acc;
 }, {});
 
-if (dishes.length !== 198) throw new Error(`Expected 198 dishes, got ${dishes.length}`);
-if (counts.meat !== 109 || counts.veg !== 52 || counts.soup !== 24) {
+if (dishes.length !== 199) throw new Error(`Expected 199 dishes, got ${dishes.length}`);
+if (counts.meat !== 109 || counts.veg !== 53 || counts.soup !== 24) {
   throw new Error(`Unexpected role counts: ${JSON.stringify(counts)}`);
 }
-if (counts.ready !== 198) throw new Error(`Expected 198 ready dishes, got ${counts.ready}`);
+if (counts.ready !== 199) throw new Error(`Expected 199 ready dishes, got ${counts.ready}`);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify({ counts, dishes }, null, 2) + "\n", "utf8");
