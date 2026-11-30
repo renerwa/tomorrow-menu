@@ -1,7 +1,7 @@
 {
   "counts": {
-    "meat": 109,
-    "ready": 199,
+    "meat": 110,
+    "ready": 200,
     "veg": 53,
     "soup": 24,
     "other": 13
@@ -692,6 +692,19 @@
       "flavor": "normal",
       "sourceGroup": "猪肉",
       "normalizedName": "土豆烧排骨",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d200",
+      "name": "肉沫青豆",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "肉沫青豆",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
