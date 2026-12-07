@@ -3,40 +3,50 @@ import { seedDishes, seedIngredients, seedRecipes } from "@/data/seed";
 import { readyRecipeNames } from "@/data/recipes";
 
 describe("seed menu library", () => {
-  it("contains 203 unique dishes with the agreed role split", () => {
-    expect(seedDishes).toHaveLength(203);
-    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(203);
-    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(203);
+  it("contains 204 unique dishes with the agreed role split", () => {
+    expect(seedDishes).toHaveLength(204);
+    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(204);
+    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(204);
 
     const counts = seedDishes.reduce<Record<string, number>>((result, dish) => {
       result[dish.role] = (result[dish.role] ?? 0) + 1;
       return result;
     }, {});
-    expect(counts).toMatchObject({ meat: 113, veg: 53, soup: 24, other: 13 });
+    expect(counts).toMatchObject({ meat: 113, veg: 54, soup: 24, other: 13 });
   });
 
-  it("has a complete ingredient list for all 203 dishes", () => {
+  it("has a complete ingredient list for all 204 dishes", () => {
     const ready = seedDishes.filter((dish) => dish.dataStatus === "ready");
-    expect(seedRecipes).toHaveLength(203);
-    expect(ready).toHaveLength(203);
+    expect(seedRecipes).toHaveLength(204);
+    expect(ready).toHaveLength(204);
     expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(113);
-    expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(53);
+    expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(54);
     expect(ready.filter((dish) => dish.role === "soup")).toHaveLength(24);
     expect(ready.filter((dish) => dish.role === "other")).toHaveLength(13);
   });
 
   it("adds the new dishes to the automatic recommendation pool", () => {
     const newDishes = seedDishes.filter((dish) =>
-      ["土豆烧排骨", "清炒丝瓜", "香煎芋头", "肉沫青豆", "咖喱鸡", "咖喱牛肉", "干锅虾"].includes(dish.name)
+      ["土豆烧排骨", "清炒丝瓜", "香煎芋头", "肉沫青豆", "咖喱鸡", "咖喱牛肉", "干锅虾", "清炒土豆丝"].includes(dish.name)
     );
 
-    expect(newDishes).toHaveLength(7);
+    expect(newDishes).toHaveLength(8);
     for (const dish of newDishes) {
       expect(dish.dataStatus, dish.name).toBe("ready");
       expect(dish.autoPlannable, dish.name).toBe(true);
       expect(readyRecipeNames[dish.name], dish.name).toBeDefined();
     }
     expect(seedDishes.filter((dish) => dish.name === "烧椒皮蛋"), "烧椒皮蛋不应重复添加").toHaveLength(1);
+  });
+
+  it("keeps the clear stir-fried potato shreds separate from the spicy version", () => {
+    const dish = seedDishes.find((candidate) => candidate.name === "清炒土豆丝");
+    if (!dish) throw new Error("Missing 清炒土豆丝");
+
+    expect(dish.spiceLevel).toBe(0);
+    expect(readyRecipeNames[dish.name]).not.toContain("干辣椒");
+    expect(readyRecipeNames[dish.name].some((name) => /辣椒|尖椒|小米辣/.test(name))).toBe(false);
+    expect(seedDishes.filter((candidate) => candidate.name === "酸辣土豆丝")).toHaveLength(1);
   });
 
   it("keeps ingredient ids and normalized names unique", () => {
