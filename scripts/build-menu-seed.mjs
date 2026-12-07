@@ -39,7 +39,8 @@ function classify(name) {
     蒜薹炒肉: { spiceLevel: 0, flavor: "normal" },
     芋儿鸡: { spiceLevel: 1, flavor: "rich" },
     熊掌豆腐: { spiceLevel: 1, flavor: "rich" },
-    丸子汤: { spiceLevel: 0, flavor: "light" }
+    丸子汤: { spiceLevel: 0, flavor: "light" },
+    炝拌儿菜: { spiceLevel: 1, flavor: "normal" }
   };
   if (classificationOverrides[name]) return classificationOverrides[name];
 
@@ -166,11 +167,11 @@ const counts = dishes.reduce((acc, dish) => {
   return acc;
 }, {});
 
-if (dishes.length !== 204) throw new Error(`Expected 204 dishes, got ${dishes.length}`);
-if (counts.meat !== 113 || counts.veg !== 54 || counts.soup !== 24) {
+if (dishes.length !== 205) throw new Error(`Expected 205 dishes, got ${dishes.length}`);
+if (counts.meat !== 113 || counts.veg !== 55 || counts.soup !== 24) {
   throw new Error(`Unexpected role counts: ${JSON.stringify(counts)}`);
 }
-if (counts.ready !== 204) throw new Error(`Expected 204 ready dishes, got ${counts.ready}`);
+if (counts.ready !== 205) throw new Error(`Expected 205 ready dishes, got ${counts.ready}`);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify({ counts, dishes }, null, 2) + "\n", "utf8");

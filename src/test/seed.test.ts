@@ -3,34 +3,34 @@ import { seedDishes, seedIngredients, seedRecipes } from "@/data/seed";
 import { readyRecipeNames } from "@/data/recipes";
 
 describe("seed menu library", () => {
-  it("contains 204 unique dishes with the agreed role split", () => {
-    expect(seedDishes).toHaveLength(204);
-    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(204);
-    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(204);
+  it("contains 205 unique dishes with the agreed role split", () => {
+    expect(seedDishes).toHaveLength(205);
+    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(205);
+    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(205);
 
     const counts = seedDishes.reduce<Record<string, number>>((result, dish) => {
       result[dish.role] = (result[dish.role] ?? 0) + 1;
       return result;
     }, {});
-    expect(counts).toMatchObject({ meat: 113, veg: 54, soup: 24, other: 13 });
+    expect(counts).toMatchObject({ meat: 113, veg: 55, soup: 24, other: 13 });
   });
 
-  it("has a complete ingredient list for all 204 dishes", () => {
+  it("has a complete ingredient list for all 205 dishes", () => {
     const ready = seedDishes.filter((dish) => dish.dataStatus === "ready");
-    expect(seedRecipes).toHaveLength(204);
-    expect(ready).toHaveLength(204);
+    expect(seedRecipes).toHaveLength(205);
+    expect(ready).toHaveLength(205);
     expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(113);
-    expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(54);
+    expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(55);
     expect(ready.filter((dish) => dish.role === "soup")).toHaveLength(24);
     expect(ready.filter((dish) => dish.role === "other")).toHaveLength(13);
   });
 
   it("adds the new dishes to the automatic recommendation pool", () => {
     const newDishes = seedDishes.filter((dish) =>
-      ["土豆烧排骨", "清炒丝瓜", "香煎芋头", "肉沫青豆", "咖喱鸡", "咖喱牛肉", "干锅虾", "清炒土豆丝"].includes(dish.name)
+      ["土豆烧排骨", "清炒丝瓜", "香煎芋头", "肉沫青豆", "咖喱鸡", "咖喱牛肉", "干锅虾", "清炒土豆丝", "炝拌儿菜"].includes(dish.name)
     );
 
-    expect(newDishes).toHaveLength(8);
+    expect(newDishes).toHaveLength(9);
     for (const dish of newDishes) {
       expect(dish.dataStatus, dish.name).toBe("ready");
       expect(dish.autoPlannable, dish.name).toBe(true);

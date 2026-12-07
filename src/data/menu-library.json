@@ -1,8 +1,8 @@
 {
   "counts": {
     "meat": 113,
-    "ready": 204,
-    "veg": 54,
+    "ready": 205,
+    "veg": 55,
     "soup": 24,
     "other": 13
   },
@@ -2174,6 +2174,19 @@
       "flavor": "light",
       "sourceGroup": "补充菜",
       "normalizedName": "清炒土豆丝",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d205",
+      "name": "炝拌儿菜",
+      "role": "veg",
+      "protein": "none",
+      "spiceLevel": 1,
+      "flavor": "normal",
+      "sourceGroup": "补充菜",
+      "normalizedName": "炝拌儿菜",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
