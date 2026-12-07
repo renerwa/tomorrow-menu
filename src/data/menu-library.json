@@ -1,7 +1,7 @@
 {
   "counts": {
-    "meat": 112,
-    "ready": 202,
+    "meat": 113,
+    "ready": 203,
     "veg": 53,
     "soup": 24,
     "other": 13
@@ -1368,6 +1368,19 @@
       "flavor": "rich",
       "sourceGroup": "虾类",
       "normalizedName": "香辣虾",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d203",
+      "name": "干锅虾",
+      "role": "meat",
+      "protein": "shrimp",
+      "spiceLevel": 2,
+      "flavor": "rich",
+      "sourceGroup": "虾类",
+      "normalizedName": "干锅虾",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
