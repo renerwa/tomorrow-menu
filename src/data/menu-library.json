@@ -1,7 +1,7 @@
 {
   "counts": {
-    "meat": 116,
-    "ready": 210,
+    "meat": 120,
+    "ready": 214,
     "veg": 57,
     "soup": 24,
     "other": 13
@@ -705,6 +705,58 @@
       "flavor": "normal",
       "sourceGroup": "猪肉",
       "normalizedName": "肉沫青豆",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d211",
+      "name": "笋子炒肉丝",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "笋子炒肉丝",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d212",
+      "name": "烂肉豇豆",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "烂肉豇豆",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d213",
+      "name": "蒜薹肉丝",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "猪肉",
+      "normalizedName": "蒜薹肉丝",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d214",
+      "name": "笋子炒腊肉",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 0,
+      "flavor": "rich",
+      "sourceGroup": "猪肉",
+      "normalizedName": "笋子炒腊肉",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false

@@ -44,7 +44,11 @@ function classify(name) {
     芋儿烧鸡脚: { spiceLevel: 1, flavor: "rich" },
     炒豆芽: { spiceLevel: 0, flavor: "light" },
     滑蛋虾仁: { spiceLevel: 0, flavor: "light" },
-    芦笋炒虾仁: { spiceLevel: 0, flavor: "light" }
+    芦笋炒虾仁: { spiceLevel: 0, flavor: "light" },
+    笋子炒肉丝: { spiceLevel: 0, flavor: "normal" },
+    烂肉豇豆: { spiceLevel: 0, flavor: "normal" },
+    蒜薹肉丝: { spiceLevel: 0, flavor: "normal" },
+    笋子炒腊肉: { spiceLevel: 0, flavor: "rich" }
   };
   if (classificationOverrides[name]) return classificationOverrides[name];
 
@@ -171,11 +175,11 @@ const counts = dishes.reduce((acc, dish) => {
   return acc;
 }, {});
 
-if (dishes.length !== 210) throw new Error(`Expected 210 dishes, got ${dishes.length}`);
-if (counts.meat !== 116 || counts.veg !== 57 || counts.soup !== 24) {
+if (dishes.length !== 214) throw new Error(`Expected 214 dishes, got ${dishes.length}`);
+if (counts.meat !== 120 || counts.veg !== 57 || counts.soup !== 24) {
   throw new Error(`Unexpected role counts: ${JSON.stringify(counts)}`);
 }
-if (counts.ready !== 210) throw new Error(`Expected 210 ready dishes, got ${counts.ready}`);
+if (counts.ready !== 214) throw new Error(`Expected 214 ready dishes, got ${counts.ready}`);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify({ counts, dishes }, null, 2) + "\n", "utf8");

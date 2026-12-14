@@ -3,23 +3,23 @@ import { seedDishes, seedIngredients, seedRecipes } from "@/data/seed";
 import { readyRecipeNames } from "@/data/recipes";
 
 describe("seed menu library", () => {
-  it("contains 210 unique dishes with the agreed role split", () => {
-    expect(seedDishes).toHaveLength(210);
-    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(210);
-    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(210);
+  it("contains 214 unique dishes with the agreed role split", () => {
+    expect(seedDishes).toHaveLength(214);
+    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(214);
+    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(214);
 
     const counts = seedDishes.reduce<Record<string, number>>((result, dish) => {
       result[dish.role] = (result[dish.role] ?? 0) + 1;
       return result;
     }, {});
-    expect(counts).toMatchObject({ meat: 116, veg: 57, soup: 24, other: 13 });
+    expect(counts).toMatchObject({ meat: 120, veg: 57, soup: 24, other: 13 });
   });
 
-  it("has a complete ingredient list for all 210 dishes", () => {
+  it("has a complete ingredient list for all 214 dishes", () => {
     const ready = seedDishes.filter((dish) => dish.dataStatus === "ready");
-    expect(seedRecipes).toHaveLength(210);
-    expect(ready).toHaveLength(210);
-    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(116);
+    expect(seedRecipes).toHaveLength(214);
+    expect(ready).toHaveLength(214);
+    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(120);
     expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(57);
     expect(ready.filter((dish) => dish.role === "soup")).toHaveLength(24);
     expect(ready.filter((dish) => dish.role === "other")).toHaveLength(13);
@@ -75,6 +75,20 @@ describe("seed menu library", () => {
       expect(dish?.protein, name).toBe("shrimp");
       expect(dish?.spiceLevel, name).toBe(0);
       expect(dish?.flavor, name).toBe("light");
+      expect(dish?.autoPlannable, name).toBe(true);
+      expect(readyRecipeNames[name], name).toBeDefined();
+    }
+  });
+
+  it("adds the requested pork dishes with complete recipes", () => {
+    const requestedNames = ["笋子炒肉丝", "烂肉豇豆", "蒜薹肉丝", "笋子炒腊肉"];
+
+    for (const name of requestedNames) {
+      const dish = seedDishes.find((candidate) => candidate.name === name);
+      expect(dish, name).toBeDefined();
+      expect(dish?.role, name).toBe("meat");
+      expect(dish?.protein, name).toBe("pork");
+      expect(dish?.dataStatus, name).toBe("ready");
       expect(dish?.autoPlannable, name).toBe(true);
       expect(readyRecipeNames[name], name).toBeDefined();
     }
