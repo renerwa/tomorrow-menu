@@ -1,7 +1,7 @@
 {
   "counts": {
-    "meat": 114,
-    "ready": 208,
+    "meat": 116,
+    "ready": 210,
     "veg": 57,
     "soup": 24,
     "other": 13
@@ -1394,6 +1394,32 @@
       "flavor": "rich",
       "sourceGroup": "虾类",
       "normalizedName": "干锅虾",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d209",
+      "name": "滑蛋虾仁",
+      "role": "meat",
+      "protein": "shrimp",
+      "spiceLevel": 0,
+      "flavor": "light",
+      "sourceGroup": "虾类",
+      "normalizedName": "滑蛋虾仁",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d210",
+      "name": "芦笋炒虾仁",
+      "role": "meat",
+      "protein": "shrimp",
+      "spiceLevel": 0,
+      "flavor": "light",
+      "sourceGroup": "虾类",
+      "normalizedName": "芦笋炒虾仁",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
