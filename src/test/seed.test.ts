@@ -3,24 +3,24 @@ import { seedDishes, seedIngredients, seedRecipes } from "@/data/seed";
 import { readyRecipeNames } from "@/data/recipes";
 
 describe("seed menu library", () => {
-  it("contains 205 unique dishes with the agreed role split", () => {
-    expect(seedDishes).toHaveLength(205);
-    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(205);
-    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(205);
+  it("contains 208 unique dishes with the agreed role split", () => {
+    expect(seedDishes).toHaveLength(208);
+    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(208);
+    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(208);
 
     const counts = seedDishes.reduce<Record<string, number>>((result, dish) => {
       result[dish.role] = (result[dish.role] ?? 0) + 1;
       return result;
     }, {});
-    expect(counts).toMatchObject({ meat: 113, veg: 55, soup: 24, other: 13 });
+    expect(counts).toMatchObject({ meat: 114, veg: 57, soup: 24, other: 13 });
   });
 
-  it("has a complete ingredient list for all 205 dishes", () => {
+  it("has a complete ingredient list for all 208 dishes", () => {
     const ready = seedDishes.filter((dish) => dish.dataStatus === "ready");
-    expect(seedRecipes).toHaveLength(205);
-    expect(ready).toHaveLength(205);
-    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(113);
-    expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(55);
+    expect(seedRecipes).toHaveLength(208);
+    expect(ready).toHaveLength(208);
+    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(114);
+    expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(57);
     expect(ready.filter((dish) => dish.role === "soup")).toHaveLength(24);
     expect(ready.filter((dish) => dish.role === "other")).toHaveLength(13);
   });
@@ -47,6 +47,22 @@ describe("seed menu library", () => {
     expect(readyRecipeNames[dish.name]).not.toContain("干辣椒");
     expect(readyRecipeNames[dish.name].some((name) => /辣椒|尖椒|小米辣/.test(name))).toBe(false);
     expect(seedDishes.filter((candidate) => candidate.name === "酸辣土豆丝")).toHaveLength(1);
+  });
+
+  it("adds the requested home-style dishes to the automatic recommendation pool", () => {
+    const requestedNames = ["芋儿烧鸡脚", "土豆丝", "炒豆芽"];
+
+    for (const name of requestedNames) {
+      const dish = seedDishes.find((candidate) => candidate.name === name);
+      expect(dish, name).toBeDefined();
+      expect(dish?.dataStatus, name).toBe("ready");
+      expect(dish?.autoPlannable, name).toBe(true);
+      expect(readyRecipeNames[name], name).toBeDefined();
+    }
+
+    const chickenFeet = seedDishes.find((dish) => dish.name === "芋儿烧鸡脚");
+    expect(chickenFeet?.role).toBe("meat");
+    expect(chickenFeet?.protein).toBe("chicken");
   });
 
   it("keeps ingredient ids and normalized names unique", () => {

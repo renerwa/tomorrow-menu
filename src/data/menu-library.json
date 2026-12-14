@@ -1,8 +1,8 @@
 {
   "counts": {
-    "meat": 113,
-    "ready": 205,
-    "veg": 55,
+    "meat": 114,
+    "ready": 208,
+    "veg": 57,
     "soup": 24,
     "other": 13
   },
@@ -1056,6 +1056,19 @@
       "flavor": "normal",
       "sourceGroup": "鸡肉",
       "normalizedName": "咖喱鸡",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d206",
+      "name": "芋儿烧鸡脚",
+      "role": "meat",
+      "protein": "chicken",
+      "spiceLevel": 1,
+      "flavor": "rich",
+      "sourceGroup": "鸡肉",
+      "normalizedName": "芋儿烧鸡脚",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
@@ -2187,6 +2200,32 @@
       "flavor": "normal",
       "sourceGroup": "补充菜",
       "normalizedName": "炝拌儿菜",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d207",
+      "name": "土豆丝",
+      "role": "veg",
+      "protein": "none",
+      "spiceLevel": 0,
+      "flavor": "normal",
+      "sourceGroup": "补充菜",
+      "normalizedName": "土豆丝",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d208",
+      "name": "炒豆芽",
+      "role": "veg",
+      "protein": "none",
+      "spiceLevel": 0,
+      "flavor": "light",
+      "sourceGroup": "补充菜",
+      "normalizedName": "炒豆芽",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false
