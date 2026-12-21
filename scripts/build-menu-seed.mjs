@@ -46,6 +46,7 @@ function classify(name) {
     滑蛋虾仁: { spiceLevel: 0, flavor: "light" },
     芦笋炒虾仁: { spiceLevel: 0, flavor: "light" },
     笋子炒肉丝: { spiceLevel: 0, flavor: "normal" },
+    青笋木耳肉片: { spiceLevel: 1, flavor: "normal" },
     烂肉豇豆: { spiceLevel: 1, flavor: "normal" },
     蒜薹肉丝: { spiceLevel: 0, flavor: "normal" },
     笋子炒腊肉: { spiceLevel: 0, flavor: "rich" }
@@ -143,7 +144,10 @@ const existing = fs.existsSync(outputPath)
   ? JSON.parse(fs.readFileSync(outputPath, "utf8"))
   : { dishes: [] };
 const existingIdByName = new Map(existing.dishes.map((dish) => [dish.name, dish.id]));
-const renamedDishIds = new Map([["麻婆豆腐", "d103"]]);
+const renamedDishIds = new Map([
+  ["麻婆豆腐", "d103"],
+  ["青笋木耳肉片", "d216"]
+]);
 const maxExistingId = existing.dishes.reduce((max, dish) => {
   const match = String(dish.id).match(/^d(\d+)$/);
   return match ? Math.max(max, Number(match[1])) : max;

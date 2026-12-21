@@ -763,13 +763,13 @@
     },
     {
       "id": "d216",
-      "name": "泡椒木耳肉片",
+      "name": "青笋木耳肉片",
       "role": "meat",
       "protein": "pork",
-      "spiceLevel": 2,
-      "flavor": "rich",
+      "spiceLevel": 1,
+      "flavor": "normal",
       "sourceGroup": "猪肉",
-      "normalizedName": "泡椒木耳肉片",
+      "normalizedName": "青笋木耳肉片",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false

@@ -108,17 +108,21 @@ describe("seed menu library", () => {
   });
 
   it("serves the requested Sichuan-style pork dishes with pickled chili", () => {
-    const newDish = seedDishes.find((dish) => dish.name === "泡椒木耳肉片");
+    const newDish = seedDishes.find((dish) => dish.name === "青笋木耳肉片");
     const updatedDish = seedDishes.find((dish) => dish.name === "烂肉豇豆");
-    if (!newDish) throw new Error("Missing 泡椒木耳肉片");
+    if (!newDish) throw new Error("Missing 青笋木耳肉片");
     if (!updatedDish) throw new Error("Missing 烂肉豇豆");
 
     expect(seedDishes.filter((dish) => dish.name === "烂肉豇豆")).toHaveLength(1);
+    expect(seedDishes.some((dish) => dish.name === "泡椒木耳肉片")).toBe(false);
+    expect(newDish.id).toBe("d216");
     expect(newDish.role).toBe("meat");
     expect(newDish.protein).toBe("pork");
-    expect(newDish.spiceLevel).toBe(2);
+    expect(newDish.spiceLevel).toBe(1);
+    expect(newDish.flavor).toBe("normal");
     expect(newDish.autoPlannable).toBe(true);
     expect(updatedDish.spiceLevel).toBe(1);
+    expect(readyRecipeNames[newDish.name]).toContain("莴笋");
     expect(readyRecipeNames[newDish.name]).toContain("泡椒");
     expect(readyRecipeNames[updatedDish.name]).toContain("泡椒");
   });
