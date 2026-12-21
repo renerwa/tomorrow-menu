@@ -1,7 +1,7 @@
 {
   "counts": {
-    "meat": 120,
-    "ready": 214,
+    "meat": 121,
+    "ready": 215,
     "veg": 57,
     "soup": 24,
     "other": 13
@@ -1147,6 +1147,19 @@
       "flavor": "rich",
       "sourceGroup": "鸭肉",
       "normalizedName": "仔姜鸭",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d215",
+      "name": "干锅糯香鸭掌",
+      "role": "meat",
+      "protein": "duck",
+      "spiceLevel": 2,
+      "flavor": "rich",
+      "sourceGroup": "鸭肉",
+      "normalizedName": "干锅糯香鸭掌",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false

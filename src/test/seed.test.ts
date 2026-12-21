@@ -3,23 +3,23 @@ import { seedDishes, seedIngredients, seedRecipes } from "@/data/seed";
 import { readyRecipeNames } from "@/data/recipes";
 
 describe("seed menu library", () => {
-  it("contains 214 unique dishes with the agreed role split", () => {
-    expect(seedDishes).toHaveLength(214);
-    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(214);
-    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(214);
+  it("contains 215 unique dishes with the agreed role split", () => {
+    expect(seedDishes).toHaveLength(215);
+    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(215);
+    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(215);
 
     const counts = seedDishes.reduce<Record<string, number>>((result, dish) => {
       result[dish.role] = (result[dish.role] ?? 0) + 1;
       return result;
     }, {});
-    expect(counts).toMatchObject({ meat: 120, veg: 57, soup: 24, other: 13 });
+    expect(counts).toMatchObject({ meat: 121, veg: 57, soup: 24, other: 13 });
   });
 
-  it("has a complete ingredient list for all 214 dishes", () => {
+  it("has a complete ingredient list for all 215 dishes", () => {
     const ready = seedDishes.filter((dish) => dish.dataStatus === "ready");
-    expect(seedRecipes).toHaveLength(214);
-    expect(ready).toHaveLength(214);
-    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(120);
+    expect(seedRecipes).toHaveLength(215);
+    expect(ready).toHaveLength(215);
+    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(121);
     expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(57);
     expect(ready.filter((dish) => dish.role === "soup")).toHaveLength(24);
     expect(ready.filter((dish) => dish.role === "other")).toHaveLength(13);
@@ -92,6 +92,19 @@ describe("seed menu library", () => {
       expect(dish?.autoPlannable, name).toBe(true);
       expect(readyRecipeNames[name], name).toBeDefined();
     }
+  });
+
+  it("adds the dry-pot glutinous duck feet as an auto-plannable duck dish", () => {
+    const dish = seedDishes.find((candidate) => candidate.name === "干锅糯香鸭掌");
+    if (!dish) throw new Error("Missing 干锅糯香鸭掌");
+
+    expect(dish.role).toBe("meat");
+    expect(dish.protein).toBe("duck");
+    expect(dish.spiceLevel).toBe(2);
+    expect(dish.flavor).toBe("rich");
+    expect(dish.dataStatus).toBe("ready");
+    expect(dish.autoPlannable).toBe(true);
+    expect(readyRecipeNames[dish.name]).toContain("鸭掌");
   });
 
   it("keeps ingredient ids and normalized names unique", () => {

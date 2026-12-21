@@ -194,7 +194,8 @@ const inputs: IngredientInput[] = [
   { name: "咖喱块", category: "seasoning" },
   { name: "火锅底料", category: "seasoning" },
   { name: "鸡脚", category: "meat" },
-  { name: "芦笋", category: "vegetable" }
+  { name: "芦笋", category: "vegetable" },
+  { name: "鸭掌", category: "meat" }
 ];
 
 export const ingredients: Ingredient[] = inputs.map((input, index) => ({
