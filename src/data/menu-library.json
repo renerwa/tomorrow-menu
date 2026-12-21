@@ -1,7 +1,7 @@
 {
   "counts": {
-    "meat": 121,
-    "ready": 215,
+    "meat": 122,
+    "ready": 216,
     "veg": 57,
     "soup": 24,
     "other": 13
@@ -727,7 +727,7 @@
       "name": "烂肉豇豆",
       "role": "meat",
       "protein": "pork",
-      "spiceLevel": 0,
+      "spiceLevel": 1,
       "flavor": "normal",
       "sourceGroup": "猪肉",
       "normalizedName": "烂肉豇豆",
@@ -757,6 +757,19 @@
       "flavor": "rich",
       "sourceGroup": "猪肉",
       "normalizedName": "笋子炒腊肉",
+      "dataStatus": "ready",
+      "autoPlannable": true,
+      "isCustom": false
+    },
+    {
+      "id": "d216",
+      "name": "泡椒木耳肉片",
+      "role": "meat",
+      "protein": "pork",
+      "spiceLevel": 2,
+      "flavor": "rich",
+      "sourceGroup": "猪肉",
+      "normalizedName": "泡椒木耳肉片",
       "dataStatus": "ready",
       "autoPlannable": true,
       "isCustom": false

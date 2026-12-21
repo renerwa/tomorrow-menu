@@ -3,23 +3,23 @@ import { seedDishes, seedIngredients, seedRecipes } from "@/data/seed";
 import { readyRecipeNames } from "@/data/recipes";
 
 describe("seed menu library", () => {
-  it("contains 215 unique dishes with the agreed role split", () => {
-    expect(seedDishes).toHaveLength(215);
-    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(215);
-    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(215);
+  it("contains 216 unique dishes with the agreed role split", () => {
+    expect(seedDishes).toHaveLength(216);
+    expect(new Set(seedDishes.map((dish) => dish.id)).size).toBe(216);
+    expect(new Set(seedDishes.map((dish) => dish.normalizedName)).size).toBe(216);
 
     const counts = seedDishes.reduce<Record<string, number>>((result, dish) => {
       result[dish.role] = (result[dish.role] ?? 0) + 1;
       return result;
     }, {});
-    expect(counts).toMatchObject({ meat: 121, veg: 57, soup: 24, other: 13 });
+    expect(counts).toMatchObject({ meat: 122, veg: 57, soup: 24, other: 13 });
   });
 
-  it("has a complete ingredient list for all 215 dishes", () => {
+  it("has a complete ingredient list for all 216 dishes", () => {
     const ready = seedDishes.filter((dish) => dish.dataStatus === "ready");
-    expect(seedRecipes).toHaveLength(215);
-    expect(ready).toHaveLength(215);
-    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(121);
+    expect(seedRecipes).toHaveLength(216);
+    expect(ready).toHaveLength(216);
+    expect(ready.filter((dish) => dish.role === "meat")).toHaveLength(122);
     expect(ready.filter((dish) => dish.role === "veg")).toHaveLength(57);
     expect(ready.filter((dish) => dish.role === "soup")).toHaveLength(24);
     expect(ready.filter((dish) => dish.role === "other")).toHaveLength(13);
@@ -105,6 +105,22 @@ describe("seed menu library", () => {
     expect(dish.dataStatus).toBe("ready");
     expect(dish.autoPlannable).toBe(true);
     expect(readyRecipeNames[dish.name]).toContain("鸭掌");
+  });
+
+  it("serves the requested Sichuan-style pork dishes with pickled chili", () => {
+    const newDish = seedDishes.find((dish) => dish.name === "泡椒木耳肉片");
+    const updatedDish = seedDishes.find((dish) => dish.name === "烂肉豇豆");
+    if (!newDish) throw new Error("Missing 泡椒木耳肉片");
+    if (!updatedDish) throw new Error("Missing 烂肉豇豆");
+
+    expect(seedDishes.filter((dish) => dish.name === "烂肉豇豆")).toHaveLength(1);
+    expect(newDish.role).toBe("meat");
+    expect(newDish.protein).toBe("pork");
+    expect(newDish.spiceLevel).toBe(2);
+    expect(newDish.autoPlannable).toBe(true);
+    expect(updatedDish.spiceLevel).toBe(1);
+    expect(readyRecipeNames[newDish.name]).toContain("泡椒");
+    expect(readyRecipeNames[updatedDish.name]).toContain("泡椒");
   });
 
   it("keeps ingredient ids and normalized names unique", () => {
